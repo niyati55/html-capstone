@@ -1,0 +1,819 @@
+
+/* ==================================
+   1. ROOT VARIABLES AND RESET
+================================== */
+
+:root {
+    --primary: #f04450;
+    --primary-dark: #d82e3c;
+    --secondary: #fff0f0;
+    --dark: #292929;
+    --text: #666666;
+    --white: #ffffff;
+    --background: #fffafa;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    background: var(--primary);
+    color: white;
+    padding: 10px;
+    z-index: 200;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* ==================================
+   2. HEADER AND NAVIGATION
+================================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.logo span,
+.footer h2 span {
+    color: var(--dark);
+}
+
+.navbar {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    color: var(--dark);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.navbar a:hover {
+    color: var(--primary);
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.login-btn,
+.signup-btn {
+    padding: 9px 17px;
+    border-radius: 25px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.login-btn {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.signup-btn {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.signup-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* ==================================
+   3. HERO SECTION
+================================== */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 65px 8%;
+    background: linear-gradient(120deg, #fff0f0, #fffafa);
+}
+
+.hero-content {
+    flex: 1;
+    animation: slideIn 0.8s ease;
+}
+
+.hero-tag,
+.section-heading > p {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-description {
+    color: var(--text);
+    font-size: 0.95rem;
+    max-width: 480px;
+    margin-bottom: 25px;
+}
+
+.main-btn {
+    display: inline-block;
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.main-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+/* Hero Animation */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==================================
+   4. SEARCH SECTION
+================================== */
+
+.search-section {
+    max-width: 950px;
+    margin: -25px auto 45px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.search-form input,
+.search-form select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #eeeeee;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    font-family: inherit;
+}
+
+.search-form input:focus,
+.search-form select:focus {
+    border-color: var(--primary);
+}
+
+.search-btn {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 0 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ==================================
+   5. COMMON SECTION HEADINGS
+================================== */
+
+.categories-section,
+.restaurant-section,
+.offers-section,
+.testimonials-section,
+.contact-section {
+    padding: 55px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+/* ==================================
+   6. FOOD CATEGORY FILTERS
+================================== */
+
+.categories-section input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.categories label {
+    padding: 15px 25px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.categories label:hover {
+    background: var(--secondary);
+    transform: translateY(-4px);
+}
+
+/* Active filter */
+
+#all:checked ~ .categories label[for="all"],
+#pizza:checked ~ .categories label[for="pizza"],
+#burger:checked ~ .categories label[for="burger"],
+#sushi:checked ~ .categories label[for="sushi"],
+#indian:checked ~ .categories label[for="indian"],
+#chinese:checked ~ .categories label[for="chinese"],
+#dessert:checked ~ .categories label[for="dessert"] {
+    background: var(--primary);
+    color: white;
+}
+
+/* ==================================
+   7. FEATURED FOOD CARDS
+================================== */
+
+.featured-heading {
+    margin-top: 15px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.food-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 18px;
+}
+
+.food-label {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.card-info h3 {
+    font-size: 1.05rem;
+    margin: 8px 0;
+}
+
+.card-info p {
+    color: var(--text);
+    font-size: 0.82rem;
+    margin-bottom: 18px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-bottom strong {
+    color: var(--primary);
+    font-size: 1.15rem;
+}
+
+.card-bottom a {
+    background: var(--primary);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    transition: all 0.25s ease;
+}
+
+.card-bottom a:hover {
+    background: var(--primary-dark);
+}
+
+/* CSS-only filtering */
+
+#pizza:checked ~ .food-grid .food-card:not(.pizza),
+#burger:checked ~ .food-grid .food-card:not(.burger),
+#sushi:checked ~ .food-grid .food-card:not(.sushi),
+#indian:checked ~ .food-grid .food-card:not(.indian),
+#chinese:checked ~ .food-grid .food-card:not(.chinese),
+#dessert:checked ~ .food-grid .food-card:not(.dessert) {
+    display: none;
+}
+
+/* ==================================
+   8. RESTAURANT CARDS
+================================== */
+
+.restaurant-section {
+    background: #fff1f1;
+}
+
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.restaurant-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-6px);
+}
+
+.restaurant-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+}
+
+.restaurant-info {
+    padding: 16px;
+}
+
+.restaurant-info h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.restaurant-info p {
+    color: var(--text);
+    font-size: 0.8rem;
+    margin-bottom: 13px;
+}
+
+.restaurant-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ==================================
+   9. PROMOTIONAL OFFERS
+================================== */
+
+.offers-section {
+    background: #fffafa;
+}
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.offer-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 22px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: all 0.25s ease;
+}
+
+.offer-card:hover {
+    transform: translateY(-5px);
+}
+
+.offer-icon {
+    font-size: 2rem;
+}
+
+.offer-card h3 {
+    font-size: 1rem;
+    color: var(--primary);
+}
+
+.offer-card p {
+    color: var(--text);
+    font-size: 0.78rem;
+}
+
+/* ==================================
+   10. TESTIMONIALS
+================================== */
+
+.testimonials-section {
+    background: #fff0f0;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 25px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.customer-icon {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+.stars {
+    color: #f5b400;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.testimonial-card p {
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.testimonial-card h3 {
+    font-size: 0.9rem;
+}
+
+/* ==================================
+   11. CONTACT FORM
+================================== */
+
+.contact-section {
+    background: white;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.contact-form label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 13px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 1px solid var(--primary);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    align-self: flex-start;
+}
+
+/* ==================================
+   12. FOOTER
+================================== */
+
+.footer {
+    background: var(--dark);
+    color: white;
+    padding: 45px 8% 15px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 30px;
+}
+
+.footer h2 {
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+.footer h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.footer p,
+.footer li {
+    color: #cccccc;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer a {
+    color: #cccccc;
+    transition: 0.25s;
+}
+
+.footer a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    border-top: 1px solid #555555;
+    padding-top: 15px;
+    text-align: center;
+}
+
+/* ==================================
+   13. TABLET RESPONSIVENESS
+================================== */
+
+@media (max-width: 1024px) {
+
+    .header {
+        padding: 15px 4%;
+    }
+
+    .navbar {
+        gap: 13px;
+    }
+
+    .navbar a {
+        font-size: 0.75rem;
+    }
+
+    .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .restaurant-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* ==================================
+   14. MOBILE RESPONSIVENESS
+================================== */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        position: relative;
+    }
+
+    .navbar {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        order: 3;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 40px 6%;
+    }
+
+    .hero-content,
+    .hero-image {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input,
+    .search-form select,
+    .search-btn {
+        min-height: 45px;
+        width: 100%;
+    }
+
+    .categories-section,
+    .restaurant-section,
+    .offers-section,
+    .testimonials-section,
+    .contact-section {
+        padding: 40px 6%;
+    }
+
+    .food-grid,
+    .restaurant-grid,
+    .offer-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .categories label {
+        padding: 11px 17px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+}
+
+/* ==================================
+   15. SMALL MOBILE SCREENS
+================================== */
+
+@media (max-width: 480px) {
+
+    html {
+        font-size: 14px;
+    }
+
+    .header-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .section-heading h2 {
+        font-size: 1.6rem;
+    }
+
+    .categories {
+        gap: 9px;
+    }
+
+    .categories label {
+        padding: 9px 13px;
+        font-size: 0.8rem;
+    }
+
+    .food-card img,
+    .restaurant-card img {
+        height: 190px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+
+}
